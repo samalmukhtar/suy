@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرنامج الروحاني المتكامل - الباصرة والتاروت والإيتشينغ والرمل</title>
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --background-color: #2c3e50;
+            --text-color: #ecf0f1;
+            --card-bg: #34495e;
+            --gold-color: #f1c40f;
+            --red-color: #e74c3c;
+            --black-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--background-color), #1a1a2e);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tab:hover {
+            background: var(--secondary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        select, input, button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            background: var(--primary-color);
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="range"] {
+            width: 200px;
+        }
+
+        .text-input {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--primary-color);
+            resize: vertical;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            perspective: 1000px;
+        }
+
+        .card {
+            height: 220px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            padding: 10px;
+            color: black;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card.red {
+            color: var(--red-color);
+        }
+
+        .card.black {
+            color: var(--black-color);
+        }
+
+        .card-corner {
+            position: absolute;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-corner.top-left {
+            top: 5px;
+            left: 8px;
+        }
+
+        .card-corner.bottom-right {
+            bottom: 5px;
+            right: 8px;
+            transform: rotate(180deg);
+        }
+
+        .card-suit-large {
+            font-size: 4rem;
+            margin: 10px 0;
+        }
+
+        .card-pips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin: 10px 0;
+            width: 100%;
+            height: 120px;
+        }
+
+        .card-pip {
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-verse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            color: #8e44ad;
+            width: 90%;
+            z-index: 10;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            line-height: 1.4;
+            padding: 5px;
+        }
+
+        .card-name-small {
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #333;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px;
+        }
+
+        .tarot-card {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .tarot-card .card-name {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .tarot-card .card-image {
+            width: 80px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .iching-card {
+            background: linear-gradient(135deg, #1abc9c, #2ecc71);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .iching-card .card-symbol {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .iching-card .card-name {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .ramal-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ramal-point {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .ramal-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .ramal-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .ramal-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .ramal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .ramal-grid-item {
+            background: white;
+            color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .ramal-title {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .theme-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .theme-option.active {
+            border-color: white;
+        }
+
+        .theme-1 { background: linear-gradient(135deg, #8e44ad, #3498db); }
+        .theme-2 { background: linear-gradient(135deg, #e74c3c, #e67e22); }
+        .theme-3 { background: linear-gradient(135deg, #1abc9c, #2ecc71); }
+        .theme-4 { background: linear-gradient(135deg, #9b59b6, #34495e); }
+
+        .display-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(142, 68, 173, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+
+        .card-info {
+            margin-top: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .info-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .card {
+                height: 190px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card-suit-large {
+                font-size: 3rem;
+            }
+            
+            .card-verse {
+                font-size: 1.4rem;
+            }
+            
+            .ramal-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>البرنامج الروحاني المتكامل</h1>
+            <p>استكشف عالم البطاقات الروحانية والرمل مع تفاصيلها الكاملة والآيات القرآنية</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="cards">البطاقات الروحانية</button>
+            <button class="tab" data-tab="ramal">علم الرمل</button>
+        </div>
+
+        <!-- قسم البطاقات الروحانية -->
+        <div class="tab-content active" id="cards-content">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="cardType">نوع البطاقات:</label>
+                    <select id="cardType">
+                        <option value="basara">ورق الباصرة الكامل (52)</option>
+                        <option value="tarot">التاروت</option>
+                        <option value="iching">الإيتشينغ</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="cardCount">عدد البطاقات:</label>
+                    <input type="range" id="cardCount" min="6" max="52" value="12">
+                    <span id="countDisplay">12</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="zoomLevel">مستوى التكبير:</label>
+                    <input type="range" id="zoomLevel" min="50" max="200" value="100">
+                    <span id="zoomDisplay">100%</span>
+                </div>
+
+                <div class="control-group">
+                    <label>الخلفية:</label>
+                    <div class="theme-selector">
+                        <div class="theme-option theme-1 active" data-theme="1"></div>
+                        <div class="theme-option theme-2" data-theme="2"></div>
+                        <div class="theme-option theme-3" data-theme="3"></div>
+                        <div class="theme-option theme-4" data-theme="4"></div>
+                    </div>
+                </div>
+
+                <button id="shuffleBtn">خلط وعرض البطاقات</button>
+                <button id="showAllBtn">عرض كل الأوراق</button>
+            </div>
+
+            <div class="control-group">
+                <label>خيارات العرض:</label>
+                <div class="display-options">
+                    <button id="showClassic">العرض الكلاسيكي</button>
+                    <button id="showVerses">عرض الآيات</button>
+                    <button id="showImages">عرض الصور</button>
+                </div>
+            </div>
+
+            <div class="text-input">
+                <label for="customText">أدخل النص أو الآيات لعرضها على البطاقات (كلمة كلمة):</label>
+                <textarea id="customText" placeholder="اكتب النص أو الآيات هنا..."></textarea>
+                <div style="margin-top: 10px;">
+                    <button id="applyText">تطبيق النص على البطاقات</button>
+                    <button id="resetText" style="background: var(--accent-color); margin-right: 10px;">إعادة النص الأصلي</button>
+                </div>
+            </div>
+
+            <div class="cards-container" id="cardsContainer">
+                <!-- البطاقات سيتم إنشاؤها هنا بواسطة JavaScript -->
+            </div>
+        </div>
+
+        <!-- قسم علم الرمل -->
+        <div class="tab-content" id="ramal-content">
+            <div class="controls">
+                <div class="control-group">
+                    <label>خيارات الرمل:</label>
+                    <div class="ramal-controls">
+                        <button id="generateMothers">توليد الأمهات عشوائياً</button>
+                        <button id="generateDaughters">توليد الحفيدات</button>
+                        <button id="resetRamal">إعادة تعيين</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ramal-result">
+                <h3 class="ramal-title">الأمهات (الأساس)</h3>
+                <div class="ramal-row">
+                    <div class="ramal-point" data-index="0">•</div>
+                    <div class="ramal-point" data-index="1">•</div>
+                    <div class="ramal-point" data-index="2">•</div>
+                    <div class="ramal-point" data-index="3">•</div>
+                </div>
+
+                <h3 class="ramal-title">الحفيدات (النتيجة)</h3>
+                <div class="ramal-grid" id="daughtersGrid">
+                    <!-- الحفيدات سيتم إنشاؤها هنا -->
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label for="manualInput">الإدخال اليدوي للأمهات (أدخل 4 أرقام بين 1 و 4 مفصولة بمسافات):</label>
+                    <input type="text" id="manualInput" placeholder="مثال: 1 3 2 4" style="width: 100%; padding: 10px; margin-top: 5px;">
+                    <button id="applyManual" style="margin-top: 10px;">تطبيق الإدخال اليدوي</button>
+                </div>
+
+                <div id="ramalInterpretation" style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <h3 class="ramal-title">تفسير الرمل</h3>
+                    <p id="interpretationText">سيظهر التفسير هنا بعد توليد الحفيدات</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="cardModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle">تفاصيل البطاقة</h2>
+            <div class="card-info" id="cardInfo">
+                <!-- معلومات البطاقة ستظهر هنا -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات أوراق الباصرة الكاملة
+        const cardData = {
+            basara: [
+                // القلوب (Hearts) - أحمر
+                { name: "آس القلوب", symbol: "♥", suit: "hearts", number: 1, color: "red", 
+                  details: "يمثل الحب والفرح والعلاقات الإيجابية", 
+                  spiritual: { name: "الودود", zodiac: "الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "يوسف", letter: "و", verse: "إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَّحِيمٌ" } },
+                { name: "2 القلوب", symbol: "♥", suit: "hearts", number: 2, color: "red", 
+                  details: "يشير إلى الشراكة والتعاون", 
+                  spiritual: { name: "الجميل", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "الرحمن", letter: "ر", verse: "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ" } },
+                { name: "3 القلوب", symbol: "♥", suit: "hearts", number: 3, color: "red", 
+                  details: "يمثل النمو والازدهار العاطفي", 
+                  spiritual: { name: "الرزاق", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الواقعة", letter: "و", verse: "وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًا" } },
+                { name: "4 القلوب", symbol: "♥", suit: "hearts", number: 4, color: "red", 
+                  details: "يدل على الاستقرار والأمان العاطفي", 
+                  spiritual: { name: "المؤمن", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "النور", letter: "ن", verse: "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ" } },
+                { name: "5 القلوب", symbol: "♥", suit: "hearts", number: 5, color: "red", 
+                  details: "يشير إلى التغييرات العاطفية", 
+                  spiritual: { name: "المحيط", zodiac: "الأسد", nature: "ناري", day: "الأحد", servant: "شمسي", surah: "الشمس", letter: "ش", verse: "وَالشَّمْسِ وَضُحَاهَا" } },
+                { name: "6 القلوب", symbol: "♥", suit: "hearts", number: 6, color: "red", 
+                  details: "يمثل الانسجام والتوازن العاطفي", 
+                  spiritual: { name: "العدل", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "المطففين", letter: "ط", verse: "وَإِذَا كَالُوهُمْ أَوْ وَزَنُوهُمْ يُخْسِرُونَ" } },
+                { name: "7 القلوب", symbol: "♥", suit: "hearts", number: 7, color: "red", 
+                  details: "يدل على التأمل والبحث الداخلي", 
+                  spiritual: { name: "اللطيف", zodiac: "الميزان", nature: "هوائي", day: "الجمعة", servant: "زهراني", surah: "الأنعام", letter: "ا", verse: "وَهُوَ اللَّطِيفُ الْخَبِيرُ" } },
+                { name: "8 القلوب", symbol: "♥", suit: "hearts", number: 8, color: "red", 
+                  details: "يشير إلى التواصل العاطفي", 
+                  spiritual: { name: "الوهاب", zodiac: "العقرب", nature: "مائي", day: "الثلاثاء", servant: "مريخي", surah: "ص", letter: "ص", verse: "وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ" } },
+                { name: "9 القلوب", symbol: "♥", suit: "hearts", number: 9, color: "red", 
+                  details: "يمثل الرضا والإشباع العاطفي", 
+                  spiritual: { name: "الرقيب", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "الحجرات", letter: "ح", verse: "إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا" } },
+                { name: "10 القلوب", symbol: "♥", suit: "hearts", number: 10, color: "red", 
+                  details: "يدل على اكتمال دورة عاطفية", 
+                  spiritual: { name: "المجيب", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "غافر", letter: "غ", verse: "ادْعُونِي أَسْتَجِبْ لَكُمْ" } },
+                { name: "أمير القلوب", symbol: "♥", suit: "hearts", number: 11, color: "red", 
+                  details: "يمثل الشاب العاطفي", 
+                  spiritual: { name: "القوي", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "القمر", letter: "ق", verse: "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ" } },
+                { name: "ملكة القلوب", symbol: "♥", suit: "hearts", number: 12, color: "red", 
+                  details: "تمثل المرأة المحبة", 
+                  spiritual: { name: "الغفور", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مشتري", surah: "الزمر", letter: "ز", verse: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ" } },
+                { name: "ملك القلوب", symbol: "♥", suit: "hearts", number: 13, color: "red", 
+                  details: "يمثل الرجل العاطفي", 
+                  spiritual: { name: "الملك", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "الملك", letter: "م", verse: "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ" } },
+
+                // الديناري (Diamonds) - أحمر
+                { name: "آس الديناري", symbol: "♦", suit: "diamonds", number: 1, color: "red", 
+                  details: "يمثل الثروة والفرص المادية", 
+                  spiritual: { name: "الرزاق", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الواقعة", letter: "و", verse: "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا" } },
+                { name: "ملك الديناري", symbol: "♦", suit: "diamonds", number: 13, color: "red", 
+                  details: "يمثل الرجل الثري", 
+                  spiritual: { name: "المتعالي", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الأعلى", letter: "ا", verse: "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى" } },
+
+                // البستوني (Clubs) - أسود
+                { name: "آس البستوني", symbol: "♣", suit: "clubs", number: 1, color: "black", 
+                  details: "يمثل النجاح والطموح", 
+                  spiritual: { name: "القادر", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "القدر", letter: "ق", verse: "لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ" } },
+                { name: "ملك البستوني", symbol: "♣", suit: "clubs", number: 13, color: "black", 
+                  details: "يمثل الرجل الناجح", 
+                  spiritual: { name: "الغني", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "التغابن", letter: "ت", verse: "وَأَنْفِقُوا مِنْ مَا رَزَقْنَاكُمْ" } },
+
+                // السباتي (Spades) - أسود
+                { name: "آس السباتي", symbol: "♠", suit: "spades", number: 1, color: "black", 
+                  details: "يمثل التحديات والتحول", 
+                  spiritual: { name: "المحيط", zodiac: "العقرب", nature: "مائي", day: "الثلاثاء", servant: "مريخي", surah: "هود", letter: "ه", verse: "وَأُوحِيَ إِلَىٰ نُوحٍ أَنَّهُ لَنْ يُؤْمِنَ مِنْ قَوْمِكَ إِلَّا مَنْ قَدْ آمَنَ" } },
+                { name: "ملك السباتي", symbol: "♠", suit: "spades", number: 13, color: "black", 
+                  details: "يمثل الرجل الحكيم", 
+                  spiritual: { name: "الغني", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "التغابن", letter: "ت", verse: "وَأَنْفِقُوا مِنْ مَا رَزَقْنَاكُمْ" } }
+            ],
+            tarot: [
+                { name: "الكاهن", symbol: "🜂", image: "🧙", details: "البصيرة الروحية والتوجيه", 
+                  spiritual: { name: "العليم", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مائي", surah: "النجم", letter: "ك", verse: "وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ" } },
+                { name: "الكاهنة العليا", symbol: "🜁", image: "🔮", details: "الحدس والأسرار", 
+                  spiritual: { name: "الحكيم", zodiac: "القمر", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "القمر", letter: "ل", verse: "اقْتَرَبَتِ السَّاعَةُ وَانشَقَّ الْقَمَرُ" } },
+                { name: "الإمبراطور", symbol: "♚", image: "👑", details: "السلطة والهيكل والاستقرار", 
+                  spiritual: { name: "القاهر", zodiac: "برج الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "الحديد", letter: "ع", verse: "وَأَنزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ" } },
+                { name: "الإمبراطورة", symbol: "♛", image: "👸", details: "الخصوبة والجمال والطبيعة", 
+                  spiritual: { name: "الرزاق", zodiac: "الزهرة", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "الرحمن", letter: "ر", verse: "الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ" } }
+            ],
+            iching: [
+                { name: "تشيان", symbol: "☰", details: "الإبداع والقوة", 
+                  spiritual: { name: "الخلاق", zodiac: "السماء", nature: "قوي", day: "الأحد", servant: "سماء", surah: "الإخلاص", letter: "ء", verse: "قُلْ هُوَ اللَّهُ أَحَدٌ" } },
+                { name: "كون", symbol: "☷", details: "الاستقبال والطاعة", 
+                  spiritual: { name: "اللطيف", zodiac: "الأرض", nature: "مرن", day: "السبت", servant: "أرضي", surah: "الزلزلة", letter: "ض", verse: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا" } },
+                { name: "تشون", symbol: "☳", details: "الصعوبة الأولى", 
+                  spiritual: { name: "الجبار", zodiac: "الرعد", nature: "متحرك", day: "الثلاثاء", servant: "رعدي", surah: "الرعد", letter: "ر", verse: "اللَّهُ يَعْلَمُ مَا تَحْمِلُ كُلُّ أُنثَىٰ" } },
+                { name: "منغ", symbol: "☵", details: "البراءة الشبابية", 
+                  spiritual: { name: "الغفور", zodiac: "الماء", nature: "خطير", day: "الأربعاء", servant: "مائي", surah: "الطور", letter: "ط", verse: "وَطُورِ سِينِينَ" } }
+            ]
+        };
+
+        // بيانات تفسير الرمل
+        const ramalInterpretations = {
+            "1": "البدايات الجديدة، الفرص، القيادة",
+            "2": "الشراكة، التوازن، التعاون",
+            "3": "الإبداع، التواصل، النمو",
+            "4": "الاستقرار، الأساس، التنظيم"
+        };
+
+        // العناصر الرئيسية
+        const cardsContainer = document.getElementById('cardsContainer');
+        const cardTypeSelect = document.getElementById('cardType');
+        const cardCountInput = document.getElementById('cardCount');
+        const countDisplay = document.getElementById('countDisplay');
+        const zoomLevelInput = document.getElementById('zoomLevel');
+        const zoomDisplay = document.getElementById('zoomDisplay');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const showAllBtn = document.getElementById('showAllBtn');
+        const showClassicBtn = document.getElementById('showClassic');
+        const showVersesBtn = document.getElementById('showVerses');
+        const showImagesBtn = document.getElementById('showImages');
+        const themeOptions = document.querySelectorAll('.theme-option');
+        const customTextArea = document.getElementById('customText');
+        const applyTextBtn = document.getElementById('applyText');
+        const resetTextBtn = document.getElementById('resetText');
+        const cardModal = document.getElementById('cardModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const cardInfo = document.getElementById('cardInfo');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const generateMothersBtn = document.getElementById('generateMothers');
+        const generateDaughtersBtn = document.getElementById('generateDaughters');
+        const resetRamalBtn = document.getElementById('resetRamal');
+        const ramalPoints = document.querySelectorAll('.ramal-point');
+        const daughtersGrid = document.getElementById('daughtersGrid');
+        const manualInput = document.getElementById('manualInput');
+        const applyManualBtn = document.getElementById('applyManual');
+        const interpretationText = document.getElementById('interpretationText');
+
+        // متغيرات الحالة
+        let currentCards = [];
+        let currentTextWords = [];
+        let currentWordIndex = 0;
+        let originalCardDetails = {};
+        let displayMode = 'classic'; // classic, verses, images
+        let mothers = [0, 0, 0, 0]; // الأمهات في الرمل
+
+        // تهيئة البرنامج
+        function init() {
+            updateCardCountDisplay();
+            updateZoomDisplay();
+            shuffleAndDisplayCards();
+            setupRamal();
+            
+            // إضافة مستمعي الأحداث
+            cardCountInput.addEventListener('input', updateCardCountDisplay);
+            zoomLevelInput.addEventListener('input', updateZoomDisplay);
+            shuffleBtn.addEventListener('click', shuffleAndDisplayCards);
+            showAllBtn.addEventListener('click', showAllCards);
+            showClassicBtn.addEventListener('click', () => setDisplayMode('classic'));
+            showVersesBtn.addEventListener('click', () => setDisplayMode('verses'));
+            showImagesBtn.addEventListener('click', () => setDisplayMode('images'));
+            applyTextBtn.addEventListener('click', applyTextToCards);
+            resetTextBtn.addEventListener('click', resetCardText);
+            closeModal.addEventListener('click', () => cardModal.style.display = 'none');
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    setTheme(option.dataset.theme);
+                });
+            });
+            
+            // أحداث التبويب
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    activateTab(tabId);
+                });
+            });
+            
+            // أحداث الرمل
+            generateMothersBtn.addEventListener('click', generateRandomMothers);
+            generateDaughtersBtn.addEventListener('click', generateDaughters);
+            resetRamalBtn.addEventListener('click', resetRamal);
+            applyManualBtn.addEventListener('click', applyManualInput);
+            
+            // إغلاق النافذة المنبثقة بالنقر خارجها
+            window.addEventListener('click', (e) => {
+                if (e.target === cardModal) {
+                    cardModal.style.display = 'none';
+                }
+            });
+        }
+
+        // تفعيل التبويب
+        function activateTab(tabId) {
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            tabContents.forEach(content => {
+                if (content.id === `${tabId}-content`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        // تحديث عرض عدد البطاقات
+        function updateCardCountDisplay() {
+            countDisplay.textContent = cardCountInput.value;
+        }
+
+        // تحديث عرض مستوى التكبير
+        function updateZoomDisplay() {
+            zoomDisplay.textContent = `${zoomLevelInput.value}%`;
+            cardsContainer.style.transform = `scale(${zoomLevelInput.value / 100})`;
+        }
+
+        // تعيين وضع العرض
+        function setDisplayMode(mode) {
+            displayMode = mode;
+            displayCards();
+        }
+
+        // خلط وعرض البطاقات
+        function shuffleAndDisplayCards() {
+            const cardType = cardTypeSelect.value;
+            const cardCount = parseInt(cardCountInput.value);
+            
+            // الحصول على مجموعة البطاقات المطلوبة
+            let cards = [...cardData[cardType]];
+            
+            // إذا كان عدد البطاقات المطلوبة أكبر من المتوفر، نكرر بعض البطاقات
+            while (cards.length < cardCount) {
+                cards = cards.concat([...cardData[cardType]]);
+            }
+            
+            // خلط البطاقات
+            currentCards = shuffleArray(cards).slice(0, cardCount);
+            
+            // حفظ التفاصيل الأصلية
+            currentCards.forEach(card => {
+                originalCardDetails[card.name] = card.details;
+            });
+            
+            // عرض البطاقات
+            displayCards();
+            
+            // إعادة تعيين النص المخصص
+            currentTextWords = [];
+            currentWordIndex = 0;
+        }
+
+        // عرض كل البطاقات
+        function showAllCards() {
+            const cardType = cardTypeSelect.value;
+            currentCards = [...cardData[cardType]];
+            
+            // حفظ التفاصيل الأصلية
+            currentCards.forEach(card => {
+                originalCardDetails[card.name] = card.details;
+            });
+            
+            // عرض البطاقات
+            displayCards();
+            
+            // إعادة تعيين النص المخصص
+            currentTextWords = [];
+            currentWordIndex = 0;
+        }
+
+        // خلط المصفوفة
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // عرض البطاقات
+        function displayCards() {
+            cardsContainer.innerHTML = '';
+            
+            currentCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                
+                if (cardTypeSelect.value === 'tarot') {
+                    cardElement.className = 'card tarot-card';
+                    cardElement.innerHTML = `
+                        <div class="card-name">${card.name}</div>
+                        <div class="card-image">${card.image || card.symbol}</div>
+                        ${displayMode === 'verses' && card.spiritual && card.spiritual.verse ? 
+                          `<div class="card-verse">${card.spiritual.verse}</div>` : ''}
+                        <div class="card-name-small">${card.name}</div>
+                    `;
+                } else if (cardTypeSelect.value === 'iching') {
+                    cardElement.className = 'card iching-card';
+                    cardElement.innerHTML = `
+                        <div class="card-symbol">${card.symbol}</div>
+                        ${displayMode === 'verses' && card.spiritual && card.spiritual.verse ? 
+                          `<div class="card-verse">${card.spiritual.verse}</div>` : ''}
+                        <div class="card-name-small">${card.name}</div>
+                    `;
+                } else {
+                    // بطاقات الباصرة
+                    cardElement.className = `card ${card.color}`;
+                    
+                    let cardContent = '';
+                    
+                    if (displayMode === 'classic') {
+                        if (card.number <= 10) {
+                            // بطاقات الأرقام
+                            cardContent = `
+                                <div class="card-corner top-left">
+                                    <div>${getCardNumberDisplay(card.number)}</div>
+                                    <div>${card.symbol}</div>
+                                </div>
+                                <div class="card-corner bottom-right">
+                                    <div>${getCardNumberDisplay(card.number)}</div>
+                                    <div>${card.symbol}</div>
+                                </div>
+                                <div class="card-pips">
+                                    ${generatePips(card.number, card.symbol)}
+                                </div>
+                                <div class="card-name-small">${card.name}</div>
+                            `;
+                        } else {
+                            // بطاقات الأمير والملكة والملك
+                            cardContent = `
+                                <div class="card-corner top-left">
+                                    <div>${getCardNumberDisplay(card.number)}</div>
+                                    <div>${card.symbol}</div>
+                                </div>
+                                <div class="card-corner bottom-right">
+                                    <div>${getCardNumberDisplay(card.number)}</div>
+                                    <div>${card.symbol}</div>
+                                </div>
+                                <div class="card-suit-large">${card.symbol}</div>
+                                <div style="font-weight: bold; font-size: 1.2rem; margin-top: 10px;">
+                                    ${getFaceCardName(card.number)}
+                                </div>
+                                <div class="card-name-small">${card.name}</div>
+                            `;
+                        }
+                    } else if (displayMode === 'verses') {
+                        cardContent = `
+                            <div class="card-corner top-left">
+                                <div>${getCardNumberDisplay(card.number)}</div>
+                                <div>${card.symbol}</div>
+                            </div>
+                            <div class="card-corner bottom-right">
+                                <div>${getCardNumberDisplay(card.number)}</div>
+                                <div>${card.symbol}</div>
+                            </div>
+                            <div class="card-verse">${card.spiritual.verse}</div>
+                            <div class="card-name-small">${card.name}</div>
+                        `;
+                    } else if (displayMode === 'images') {
+                        cardContent = `
+                            <div class="card-corner top-left">
+                                <div>${getCardNumberDisplay(card.number)}</div>
+                                <div>${card.symbol}</div>
+                            </div>
+                            <div class="card-corner bottom-right">
+                                <div>${getCardNumberDisplay(card.number)}</div>
+                                <div>${card.symbol}</div>
+                            </div>
+                            <div class="card-suit-large">${card.symbol}</div>
+                            <div style="font-weight: bold; font-size: 1.2rem; margin-top: 10px;">
+                                ${getFaceCardName(card.number)}
+                            </div>
+                            <div class="card-name-small">${card.name}</div>
+                        `;
+                    }
+                    
+                    cardElement.innerHTML = cardContent;
+                }
+                
+                cardElement.addEventListener('click', () => showCardDetails(card));
+                cardsContainer.appendChild(cardElement);
+            });
+        }
+
+        // الحصول على عرض رقم البطاقة
+        function getCardNumberDisplay(number) {
+            if (number === 1) return 'A';
+            if (number === 11) return 'J';
+            if (number === 12) return 'Q';
+            if (number === 13) return 'K';
+            return number;
+        }
+
+        // الحصول على اسم بطاقة الوجه
+        function getFaceCardName(number) {
+            if (number === 11) return 'أمير';
+            if (number === 12) return 'ملكة';
+            if (number === 13) return 'ملك';
+            return '';
+        }
+
+        // إنشاء النقاط على البطاقة
+        function generatePips(number, symbol) {
+            let pips = '';
+            for (let i = 0; i < number; i++) {
+                pips += `<div class="card-pip">${symbol}</div>`;
+            }
+            return pips;
+        }
+
+        // عرض تفاصيل البطاقة
+        function showCardDetails(card) {
+            modalTitle.textContent = card.name;
+            
+            const spiritual = card.spiritual;
+            cardInfo.innerHTML = `
+                <div class="info-item">
+                    <div class="info-title">التفاصيل:</div>
+                    <div>${card.details}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">اسم الله:</div>
+                    <div>${spiritual.name}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">البرج:</div>
+                    <div>${spiritual.zodiac}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الطبيعة:</div>
+                    <div>${spiritual.nature}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">اليوم:</div>
+                    <div>${spiritual.day}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الخادم:</div>
+                    <div>${spiritual.servant}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">السورة:</div>
+                    <div>${spiritual.surah}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الحرف:</div>
+                    <div>${spiritual.letter}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الآية:</div>
+                    <div>${spiritual.verse}</div>
+                </div>
+            `;
+            
+            cardModal.style.display = 'flex';
+        }
+
+        // تطبيق النص على البطاقات
+        function applyTextToCards() {
+            const text = customTextArea.value.trim();
+            if (!text) return;
+            
+            // تقسيم النص إلى كلمات
+            currentTextWords = text.split(/\s+/);
+            currentWordIndex = 0;
+            
+            // تطبيق الكلمات على البطاقات واحدة تلو الأخرى
+            const cardElements = document.querySelectorAll('.card');
+            cardElements.forEach((card, index) => {
+                if (currentWordIndex < currentTextWords.length) {
+                    const word = currentTextWords[currentWordIndex];
+                    // نضيف النص كعنصر إضافي في البطاقة
+                    const textElement = document.createElement('div');
+                    textElement.style.cssText = 'position: absolute; top: 40%; left: 0; right: 0; text-align: center; font-size: 1.2rem; color: #8e44ad; font-weight: bold;';
+                    textElement.textContent = word;
+                    card.appendChild(textElement);
+                    
+                    // تحديث التفاصيل في البيانات
+                    currentCards[index].details = word;
+                    currentWordIndex++;
+                }
+            });
+        }
+
+        // إعادة النص الأصلي للبطاقات
+        function resetCardText() {
+            currentCards.forEach(card => {
+                card.details = originalCardDetails[card.name];
+            });
+            displayCards();
+            currentTextWords = [];
+            currentWordIndex = 0;
+            customTextArea.value = '';
+        }
+
+        // تغيير السمة
+        function setTheme(theme) {
+            const root = document.documentElement;
+            
+            if (theme === '1') {
+                root.style.setProperty('--primary-color', '#8e44ad');
+                root.style.setProperty('--secondary-color', '#3498db');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #1a1a2e)';
+            } else if (theme === '2') {
+                root.style.setProperty('--primary-color', '#e74c3c');
+                root.style.setProperty('--secondary-color', '#e67e22');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #c0392b)';
+            } else if (theme === '3') {
+                root.style.setProperty('--primary-color', '#1abc9c');
+                root.style.setProperty('--secondary-color', '#2ecc71');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #16a085)';
+            } else if (theme === '4') {
+                root.style.setProperty('--primary-color', '#9b59b6');
+                root.style.setProperty('--secondary-color', '#34495e');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #8e44ad)';
+            }
+        }
+
+        // إعداد الرمل
+        function setupRamal() {
+            ramalPoints.forEach(point => {
+                point.addEventListener('click', () => {
+                    const index = parseInt(point.getAttribute('data-index'));
+                    mothers[index] = (mothers[index] % 4) + 1;
+                    point.textContent = mothers[index];
+                });
+            });
+        }
+
+        // توليد أمهات عشوائية
+        function generateRandomMothers() {
+            mothers = mothers.map(() => Math.floor(Math.random() * 4) + 1);
+            updateRamalPoints();
+        }
+
+        // تحديث نقاط الرمل
+        function updateRamalPoints() {
+            ramalPoints.forEach((point, index) => {
+                point.textContent = mothers[index];
+            });
+        }
+
+        // توليد الحفيدات
+        function generateDaughters() {
+            const daughters = [];
+            
+            // توليد الحفيدات من الأمهات
+            for (let i = 0; i < 4; i++) {
+                const sum = mothers[i] + mothers[(i + 1) % 4];
+                daughters.push(sum > 4 ? sum - 4 : sum);
+            }
+            
+            // عرض الحفيدات
+            displayDaughters(daughters);
+            
+            // تفسير النتيجة
+            interpretRamal(daughters);
+        }
+
+        // عرض الحفيدات
+        function displayDaughters(daughters) {
+            daughtersGrid.innerHTML = '';
+            daughters.forEach((daughter, index) => {
+                const div = document.createElement('div');
+                div.className = 'ramal-grid-item';
+                div.textContent = daughter;
+                daughtersGrid.appendChild(div);
+            });
+        }
+
+        // تفسير الرمل
+        function interpretRamal(daughters) {
+            let interpretation = "تفسير الرمل: ";
+            
+            // تحليل الحفيدات
+            daughters.forEach((daughter, index) => {
+                interpretation += `الحفيدة ${index + 1}: ${ramalInterpretations[daughter]}. `;
+            });
+            
+            // تحليل إضافي بناءً على المجموع
+            const total = daughters.reduce((sum, val) => sum + val, 0);
+            
+            if (total <= 8) {
+                interpretation += "المجموع منخفض، يشير إلى فترة هدوء واستقرار.";
+            } else if (total <= 12) {
+                interpretation += "المجموع متوسط، يشير إلى تغييرات متوسطة وتوازن.";
+            } else {
+                interpretation += "المجموع مرتفع، يشير إلى تغييرات كبيرة وطاقة عالية.";
+            }
+            
+            interpretationText.textContent = interpretation;
+        }
+
+        // إعادة تعيين الرمل
+        function resetRamal() {
+            mothers = [0, 0, 0, 0];
+            updateRamalPoints();
+            daughtersGrid.innerHTML = '';
+            interpretationText.textContent = "سيظهر التفسير هنا بعد توليد الحفيدات";
+            manualInput.value = '';
+        }
+
+        // تطبيق الإدخال اليدوي
+        function applyManualInput() {
+            const input = manualInput.value.trim();
+            if (!input) return;
+            
+            const numbers = input.split(' ').map(Number);
+            
+            // التحقق من صحة الإدخال
+            if (numbers.length !== 4 || numbers.some(n => n < 1 || n > 4 || isNaN(n))) {
+                alert("الرجاء إدخال 4 أرقام صحيحة بين 1 و 4 مفصولة بمسافات");
+                return;
+            }
+            
+            mothers = numbers;
+            updateRamalPoints();
+        }
+
+        // بدء التشغيل
+        init();
+    </script>
+</body>
+</html>
